@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | YOLO ISR Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2f004f, #4b0075);
+            color: white;
+        }
+        .btn-primary {
+            @apply bg-green-400 text-purple-900 font-semibold py-3 px-6 rounded-lg hover:bg-green-500 transition;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="flex justify-between items-center px-8 py-4 bg-purple-900 shadow-lg">
+        <div class="text-2xl font-bold text-green-400">ISR & YOLO App</div>
+        <div class="space-x-6">
+            <a href="/" class="hover:text-green-400">Home</a>
+            <a href="/login" class="hover:text-green-400">Login</a>
+            <a href="/register" class="hover:text-green-400">Register</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="flex-1 flex flex-col justify-center items-center text-center px-6 md:px-20 mt-16">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Dual-Stage Detection for Nuclear Material Cavities</h1>
+        <p class="text-lg md:text-xl max-w-3xl mb-8 text-gray-200">
+            Detect radiation-induced cavities in nuclear materials with high precision using a combination of 
+            <span class="font-semibold text-green-400">Image Super-Resolution (ISR)</span> and 
+            <span class="font-semibold text-green-400">YOLOv10s</span>. Enhance image clarity, recover fine textures, 
+            and identify small-scale structures efficiently. Our pipeline ensures real-time, high-throughput material characterization with improved precision, recall, and F1-score.
+        </p>
+        <a href="/login" class="btn-primary">Start Detection</a>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="py-20 px-8 bg-purple-800">
+        <h2 class="text-3xl font-bold text-center mb-12 text-green-400">Key Features</h2>
+        <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto text-center">
+            <div class="bg-purple-900 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                <div class="text-5xl mb-4">🖼️</div>
+                <h3 class="text-xl font-semibold mb-2">Image Super-Resolution</h3>
+                <p class="text-gray-300">Enhances spatial resolution and recovers missing details for better cavity detection.</p>
+            </div>
+            <div class="bg-purple-900 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                <div class="text-5xl mb-4">🤖</div>
+                <h3 class="text-xl font-semibold mb-2">YOLOv10s Detection</h3>
+                <p class="text-gray-300">Lightweight, fast, and accurate model for real-time cavity detection in microstructural images.</p>
+            </div>
+            <div class="bg-purple-900 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                <div class="text-5xl mb-4">📊</div>
+                <h3 class="text-xl font-semibold mb-2">Performance Metrics</h3>
+                <p class="text-gray-300">Achieves high precision, recall, and F1-score, even for small and clustered cavities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-purple-900 text-center py-6 text-gray-400 mt-auto">
+        © 2025 ISR & YOLO Detection. All rights reserved.
+    </footer>
+
+</body>
+</html>

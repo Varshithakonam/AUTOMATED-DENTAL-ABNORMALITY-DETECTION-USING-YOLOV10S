@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance | YOLO ISR</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-purple-900 to-purple-700 text-white flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center px-8 py-4 bg-purple-900 shadow-lg">
+    <div class="text-2xl font-bold text-green-400">ISR & YOLO App</div>
+    <div class="space-x-6">
+        <a href="/index" class="hover:text-green-400">Detection</a>
+        <a href="/performance" class="text-green-400 font-semibold">Performance</a>
+        <a href="/charts" class="hover:text-green-400">Charts</a>
+        <a href="/logout" class="hover:text-red-400">Logout</a>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<section class="text-center mt-14 px-6">
+    <h1 class="text-4xl font-bold text-green-400 mb-4">
+        Model Performance Evaluation
+    </h1>
+    <p class="text-gray-200 max-w-3xl mx-auto">
+        Performance analysis of the proposed <b>ISR + YOLOv10s</b> framework for cavity detection
+        in irradiated nuclear material images.
+    </p>
+</section>
+
+<!-- METRICS CARDS -->
+<section class="mt-16 px-6">
+    <div class="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto text-center">
+
+        <div class="bg-purple-800 p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-semibold mb-2">Precision</h3>
+            <p class="text-4xl font-bold text-green-400">0.941</p>
+        </div>
+
+        <div class="bg-purple-800 p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-semibold mb-2">Recall</h3>
+            <p class="text-4xl font-bold text-green-400">0.921</p>
+        </div>
+
+        <div class="bg-purple-800 p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-semibold mb-2">mAP@50</h3>
+            <p class="text-4xl font-bold text-green-400">0.978</p>
+        </div>
+
+        <div class="bg-purple-800 p-6 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-semibold mb-2">mAP@50–95</h3>
+            <p class="text-4xl font-bold text-green-400">0.768</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRAINING SUMMARY -->
+<section class="mt-20 px-6">
+    <div class="max-w-5xl mx-auto bg-purple-800 p-8 rounded-2xl shadow-xl">
+        <h2 class="text-2xl font-bold text-green-400 mb-6 text-center">
+            Training Summary
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-6 text-gray-200">
+            <p><b>Model:</b> YOLOv10s</p>
+            <p><b>Dataset:</b> Irradiated material cavity images</p>
+            <p><b>Epochs:</b> 10</p>
+            <p><b>Total Images:</b> 1,974</p>
+            <p><b>Total Instances:</b> 278</p>
+            <p><b>Class:</b> Cavity</p>
+            <p><b>Hardware:</b> CPU (Intel i5)</p>
+            <p><b>Best Model:</b> best.pt</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="mt-20 px-6 mb-16">
+    <div class="max-w-5xl mx-auto bg-purple-800 p-8 rounded-2xl shadow-xl">
+        <h2 class="text-2xl font-bold text-green-400 mb-4 text-center">
+            Performance Insight
+        </h2>
+        <p class="text-gray-200 leading-relaxed text-center">
+            The ISR-enhanced YOLOv10s model achieves <b>high precision and recall</b>, demonstrating
+            robust detection of small and densely clustered cavities. The strong mAP scores validate
+            the effectiveness of super-resolution as a preprocessing step for microscopic image analysis.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-purple-900 text-center py-4 text-gray-400 text-sm">
+    © 2025 ISR & YOLO Detection
+</footer>
+
+</body>
+</html>

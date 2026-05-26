@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Charts | YOLO ISR Detection</title>
+
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2f004f, #4b0075);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center px-8 py-4 bg-purple-900 shadow-lg">
+    <div class="text-2xl font-bold text-green-400">ISR & YOLO App</div>
+    <div class="space-x-6">
+        <a href="/home" class="hover:text-green-400">Home</a>
+        <a href="/index" class="hover:text-green-400">Detection</a>
+        <a href="/performance" class="hover:text-green-400">Performance</a>
+        <a href="/charts" class="text-green-400 font-semibold">Charts</a>
+        <a href="/logout" class="hover:text-green-400">Logout</a>
+    </div>
+</nav>
+
+<!-- TITLE -->
+<section class="text-center mt-10">
+    <h1 class="text-4xl font-bold text-green-400">Model Performance Charts</h1>
+</section>
+
+<!-- SIDE BY SIDE CHARTS -->
+<section class="max-w-6xl mx-auto mt-12 px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <!-- BAR CHART -->
+    <div class="bg-purple-900 p-6 rounded-2xl shadow-lg">
+        <h3 class="text-lg font-semibold mb-4 text-center">Overall Metrics</h3>
+        <canvas id="barChart" height="220"></canvas>
+    </div>
+
+    <!-- LINE CHART -->
+    <div class="bg-purple-900 p-6 rounded-2xl shadow-lg">
+        <h3 class="text-lg font-semibold mb-4 text-center">mAP@50 vs Epochs</h3>
+        <canvas id="lineChart" height="220"></canvas>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-purple-900 text-center py-6 text-gray-300 mt-auto">
+    © 2025 ISR & YOLO Detection. All rights reserved.
+</footer>
+
+<!-- BAR CHART -->
+<script>
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Precision', 'Recall', 'mAP50', 'mAP50-95'],
+        datasets: [{
+            data: [0.941, 0.921, 0.978, 0.768],
+            backgroundColor: '#34d399'
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: {
+            x: {
+                ticks: { color: '#ffffff' },
+                grid: { color: '#555' }
+            },
+            y: {
+                beginAtZero: true,
+                max: 1,
+                ticks: { color: '#ffffff' },
+                grid: { color: '#555' }
+            }
+        }
+    }
+});
+</script>
+
+<!-- LINE CHART -->
+<script>
+new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+        labels: ['E1','E2','E3','E4','E5','E6','E7','E8','E9','E10'],
+        datasets: [{
+            data: [0.895, 0.042, 0.938, 0.951, 0.955, 0.967, 0.958, 0.972, 0.975, 0.978],
+            borderColor: '#34d399',
+            backgroundColor: '#34d399',
+            tension: 0.4,
+            pointRadius: 4,
+            pointBackgroundColor: '#ffffff'
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: {
+            x: {
+                ticks: { color: '#ffffff' },
+                grid: { color: '#555' }
+            },
+            y: {
+                beginAtZero: true,
+                max: 1,
+                ticks: { color: '#ffffff' },
+                grid: { color: '#555' }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

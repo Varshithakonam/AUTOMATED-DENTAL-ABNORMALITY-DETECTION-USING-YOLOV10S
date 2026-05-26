@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection | YOLO ISR</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-purple-900 to-purple-700 text-white flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center px-8 py-4 bg-purple-900 shadow-lg">
+    <div class="text-2xl font-bold text-green-400">ISR & YOLO App</div>
+    <div class="space-x-6">
+        <a href="/home" class="hover:text-green-400">Home</a>
+        <a href="/index" class="text-green-400 font-semibold">Detection</a>
+        <a href="/performance" class="hover:text-green-400">Performance</a>
+        <a href="/charts" class="hover:text-green-400">Charts</a>
+        <a href="/logout" class="hover:text-red-400">Logout</a>
+    </div>
+</nav>
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="max-w-3xl mx-auto mt-6 px-4">
+    {% for category, message in messages %}
+    <div class="mb-3 p-3 rounded-lg bg-purple-800 border-l-4 border-green-400 text-sm">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!-- UPLOAD CARD -->
+<div class="flex-1 flex justify-center items-start px-4 mt-12">
+    <div class="w-full max-w-xl bg-purple-800 rounded-2xl shadow-2xl p-8">
+        <h1 class="text-3xl font-bold text-center mb-6 text-green-400">
+            YOLO Image Detection
+        </h1>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6 text-center">
+            <input
+                type="file"
+                name="image"
+                required
+                class="w-full px-4 py-3 bg-purple-900 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-400"
+            >
+
+            <button
+                type="submit"
+                class="w-full py-3 bg-green-400 text-purple-900 font-semibold rounded-lg hover:bg-green-500 transition">
+                Upload & Detect
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- RESULTS -->
+{% if uploaded %}
+<section class="px-6 mt-16">
+    <h2 class="text-3xl font-bold text-center text-green-400 mb-10">
+        Detection Results
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+        <!-- Original -->
+        <div class="bg-purple-800 p-6 rounded-2xl shadow-xl text-center">
+            <h3 class="text-xl font-semibold mb-4">Original Image</h3>
+            <img src="{{ original }}" class="rounded-xl shadow-lg mx-auto">
+        </div>
+
+        <!-- Result -->
+        <div class="bg-purple-800 p-6 rounded-2xl shadow-xl text-center">
+            <h3 class="text-xl font-semibold mb-4">Detection Output</h3>
+            <img src="{{ result }}" class="rounded-xl shadow-lg mx-auto">
+        </div>
+    </div>
+
+    <!-- Predictions -->
+    <div class="max-w-xl mx-auto mt-12 bg-purple-800 p-6 rounded-2xl shadow-xl">
+        <h3 class="text-2xl font-semibold text-center text-green-400 mb-6">
+            Predictions
+        </h3>
+        <ul class="space-y-3">
+            {% for pred in predictions %}
+            <li class="bg-purple-900 p-3 rounded-lg flex justify-between">
+                <span>{{ pred.class }}</span>
+                <span class="text-green-400 font-semibold">{{ pred.confidence }}%</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endif %}
+
+<!-- FOOTER -->
+<footer class="bg-purple-900 text-center py-4 text-gray-400 text-sm mt-16">
+    © 2025 ISR & YOLO Detection
+</footer>
+
+</body>
+</html>
